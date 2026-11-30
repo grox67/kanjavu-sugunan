@@ -16,7 +16,7 @@ button{border:0;border-radius:16px;padding:0 19px;color:white;font-weight:700;ba
 <form id="form"><input id="message" maxlength="2000" autocomplete="off" placeholder="Message Kanjavu Sugunan…" aria-label="Your message"><button id="send" type="submit">Send</button></form>
 <footer>Chat history is saved only in this browser on this device.</footer></main>
 <script>
-const WORKER_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const WORKER_URL = "https://kanjavu-sugunan-api.prethyushmsanthosh.workers.dev";
 const chat=document.getElementById("chat"),form=document.getElementById("form"),input=document.getElementById("message"),send=document.getElementById("send"),statusEl=document.getElementById("status");
 let history=[];try{history=JSON.parse(localStorage.getItem("ks_history")||"[]")}catch{}
 function bubble(role,text){const el=document.createElement("div");el.className="msg "+(role==="user"?"user":"bot");el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
