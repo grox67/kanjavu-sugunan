@@ -1,23 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505"><link rel="icon" type="image/svg+xml" href="assets/kanjavu-logo.svg"><title>Kanjavu Sugunan</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#050505;color:#f5f5f5}*{box-sizing:border-box}
-body{margin:0;min-height:100svh;color:#f5f5f5;background:linear-gradient(135deg,#111 0%,#050505 50%,#000 100%);display:flex;justify-content:center;padding:18px}
-.app{width:min(100%,760px);height:min(94svh,900px);min-height:520px;display:flex;flex-direction:column;border:1px solid #444;border-radius:28px;background:rgba(10,8,19,.96);box-shadow:0 24px 90px #000c;overflow:hidden}
-header{padding:19px 20px;border-bottom:1px solid #333;display:flex;align-items:center;gap:13px;background:#080808}
-.logo{width:48px;height:48px;flex:0 0 48px;border-radius:15px;object-fit:cover;box-shadow:0 0 18px #ffffff22}
-h1{font-size:17px;margin:0 0 3px;letter-spacing:.2px}.sub{font-size:12px;color:#c8c8c8}
-#chat[hidden],form[hidden]{display:none}#chat{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
-.msg{max-width:86%;padding:12px 15px;border:1px solid #444;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#f6f0ff}
-.bot{align-self:flex-start;background:#151515;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#444,#222);border-color:#aaa;border-bottom-right-radius:5px}
-#status{padding:0 20px 8px;color:#bbb;font-size:11px;min-height:20px}
-form{display:flex;gap:9px;padding:13px;border-top:1px solid #333;background:#080808}
-input{flex:1;min-width:0;border:1px solid #444;background:#111;color:#fff;border-radius:17px;padding:14px;font-size:15px;outline:none}input::placeholder{color:#aaa}input:focus{border-color:#fff;box-shadow:0 0 0 3px #aaa22}
-button{border:0;border-radius:16px;padding:0 19px;color:white;font-weight:700;background:linear-gradient(135deg,#555,#222);font-size:14px;box-shadow:0 5px 20px #ffffff18}button:disabled{opacity:.5}
-.tabs{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #333;background:#080808}.tab{flex:1;padding:10px;background:#171717;color:#ddd;border:1px solid #444;box-shadow:none;border-radius:12px}.tab.active{background:#f2f2f2;color:#050505;border-color:#fff}.tab:not(.active){box-shadow:none}
-#usage{flex:1;overflow:auto;padding:22px;color:#f5f5f5;background:#080808}#usage[hidden]{display:none}#usage h2{margin:2px 0 8px;font-size:20px}.usage-note{color:#aaa;font-size:12px;line-height:1.5}.usage-row{margin:22px 0}.usage-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:8px}.track{height:12px;background:#222;border:1px solid #444;border-radius:20px;overflow:hidden}.fill{height:100%;background:#eee;border-radius:20px;width:0}.usage-total{border-top:1px solid #333;padding-top:14px;font-weight:700}.reset{padding:10px 14px;background:#222;border:1px solid #666;box-shadow:none}
-footer{text-align:center;padding:0 12px 11px;color:#999;font-size:10px;background:#080808}
-@media(max-width:520px){body{padding:0}.app{height:100svh;min-height:0;border-radius:0;border:0}.msg{max-width:91%}header{padding-top:calc(15px + env(safe-area-inset-top))}form{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#000;color:#fff;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.18);--shine:rgba(255,255,255,.34);--muted:rgba(255,255,255,.62)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:#fff;background:#000;display:flex;justify-content:center;align-items:center;padding:18px}
+.app{position:relative;width:min(100%,760px);height:min(94svh,900px);min-height:520px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.035);backdrop-filter:blur(32px) saturate(0);-webkit-backdrop-filter:blur(32px) saturate(0);box-shadow:0 30px 100px #000,inset 0 1px 1px rgba(255,255,255,.22);overflow:hidden}
+.app:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.11),transparent 22%,transparent 72%,rgba(255,255,255,.035);opacity:.75}
+header{position:relative;z-index:1;padding:19px 20px;border-bottom:1px solid rgba(255,255,255,.13);display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.035);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.logo{width:46px;height:46px;flex:0 0 46px;border-radius:15px;object-fit:cover;box-shadow:0 8px 28px #000,0 0 0 1px rgba(255,255,255,.2)}
+h1{font-size:17px;margin:0 0 3px;letter-spacing:.2px}.sub{font-size:12px;color:var(--muted)}
+#chat[hidden],form[hidden]{display:none}#chat{position:relative;z-index:1;flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:12px 15px;border:1px solid rgba(255,255,255,.17);border-radius:20px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#fff;background:rgba(255,255,255,.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.28)}
+.bot{align-self:flex-start;border-bottom-left-radius:6px}.user{align-self:flex-end;background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3);border-bottom-right-radius:6px}
+#status{position:relative;z-index:1;padding:0 20px 8px;color:var(--muted);font-size:11px;min-height:20px}
+form{position:relative;z-index:1;display:flex;gap:9px;padding:13px;border-top:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.055);color:#fff;border-radius:18px;padding:14px;font-size:15px;outline:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+input::placeholder{color:rgba(255,255,255,.48)}input:focus{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.16)}
+button{border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:0 19px;color:#fff;font-weight:650;background:rgba(255,255,255,.12);font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+button:active{background:rgba(255,255,255,.2)}button:disabled{opacity:.45}
+.tabs{position:relative;z-index:1;display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.025);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.tab{flex:1;padding:10px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:14px}
+.tab.active{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 18px rgba(0,0,0,.25)}
+#usage{position:relative;z-index:1;flex:1;overflow:auto;padding:22px;color:#fff;background:rgba(255,255,255,.018);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#usage[hidden]{display:none}#usage h2{margin:2px 0 8px;font-size:20px}.usage-note{color:var(--muted);font-size:12px;line-height:1.5}.usage-row{margin:22px 0}.usage-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:8px}.track{height:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#aaa,#fff);border-radius:20px;width:0}.usage-total{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-weight:700}.reset{padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+footer{position:relative;z-index:1;text-align:center;padding:0 12px 11px;color:rgba(255,255,255,.45);font-size:10px;background:rgba(255,255,255,.02)}
+@media(max-width:520px){body{padding:0;align-items:stretch}.app{width:100%;height:100svh;min-height:0;border-radius:0;border:0}.msg{max-width:91%}header{padding-top:calc(15px + env(safe-area-inset-top))}form{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 </style></head><body><main class="app"><header><img class="logo" src="assets/kanjavu-logo.svg" alt="Kanjavu Sugunan logo"><div><h1>Kanjavu Sugunan</h1><div class="sub">Your little corner of the internet · AI chatbot</div></div></header>
 <nav class="tabs"><button type="button" id="chatTab" class="tab active">Chat</button><button type="button" id="usageTab" class="tab">AI Usage</button></nav>
 <section id="chat" aria-live="polite"></section>
