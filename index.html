@@ -1,33 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05040b"><link rel="icon" type="image/svg+xml" href="assets/kanjavu-logo.svg"><title>Kanjavu Sugunan</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505"><link rel="icon" type="image/svg+xml" href="assets/kanjavu-logo.svg"><title>Kanjavu Sugunan</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#05040b;color:#f8f5ff}*{box-sizing:border-box}
-body{margin:0;min-height:100svh;color:#f8f5ff;background:radial-gradient(ellipse at 50% -18%,#261044 0,transparent 48%),radial-gradient(ellipse at 100% 100%,#100d28 0,transparent 42%),#05040b;display:flex;justify-content:center;padding:18px}
-.app{width:min(100%,760px);height:min(94svh,900px);min-height:520px;display:flex;flex-direction:column;border:1px solid #49306b;border-radius:28px;background:rgba(10,8,19,.96);box-shadow:0 24px 90px #000c,0 0 35px #6d28d922;overflow:hidden}
-header{padding:19px 20px;border-bottom:1px solid #38234f;display:flex;align-items:center;gap:13px;background:#090711}
-.logo{width:48px;height:48px;flex:0 0 48px;border-radius:15px;object-fit:cover;box-shadow:0 0 22px #8b5cf666}
-h1{font-size:17px;margin:0 0 3px;letter-spacing:.2px}.sub{font-size:12px;color:#b9a8d8}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#050505;color:#f5f5f5}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:#f5f5f5;background:#111 0%,#050505 50%,#000 100%;display:flex;justify-content:center;padding:18px}
+.app{width:min(100%,760px);height:min(94svh,900px);min-height:520px;display:flex;flex-direction:column;border:1px solid #444;border-radius:28px;background:rgba(10,8,19,.96);box-shadow:0 24px 90px #000c,0 0 35px #6d28d922;overflow:hidden}
+header{padding:19px 20px;border-bottom:1px solid #333;display:flex;align-items:center;gap:13px;background:#080808}
+.logo{width:48px;height:48px;flex:0 0 48px;border-radius:15px;object-fit:cover;box-shadow:0 0 22px #aaa66}
+h1{font-size:17px;margin:0 0 3px;letter-spacing:.2px}.sub{font-size:12px;color:#c8c8c8}
 #chat{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
-.msg{max-width:86%;padding:12px 15px;border:1px solid #39284f;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#f6f0ff}
-.bot{align-self:flex-start;background:#151020;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#51218b,#34206f);border-color:#8b5cf6;border-bottom-right-radius:5px}
-#status{padding:0 20px 8px;color:#b09acb;font-size:11px;min-height:20px}
-form{display:flex;gap:9px;padding:13px;border-top:1px solid #38234f;background:#080610}
-input{flex:1;min-width:0;border:1px solid #49345f;background:#100c1b;color:#fff;border-radius:17px;padding:14px;font-size:15px;outline:none}input::placeholder{color:#9b8aaf}input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf622}
-button{border:0;border-radius:16px;padding:0 19px;color:white;font-weight:700;background:linear-gradient(135deg,#7c3aed,#5b21b6);font-size:14px;box-shadow:0 5px 20px #6d28d944}button:disabled{opacity:.5}
-footer{text-align:center;padding:0 12px 11px;color:#87799a;font-size:10px;background:#080610}
+.msg{max-width:86%;padding:12px 15px;border:1px solid #444;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#f6f0ff}
+.bot{align-self:flex-start;background:#151515;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#444,#222);border-color:#aaa;border-bottom-right-radius:5px}
+#status{padding:0 20px 8px;color:#bbb;font-size:11px;min-height:20px}
+form{display:flex;gap:9px;padding:13px;border-top:1px solid #333;background:#080808}
+input{flex:1;min-width:0;border:1px solid #444;background:#111;color:#fff;border-radius:17px;padding:14px;font-size:15px;outline:none}input::placeholder{color:#aaa}input:focus{border-color:#fff;box-shadow:0 0 0 3px #aaa22}
+button{border:0;border-radius:16px;padding:0 19px;color:white;font-weight:700;background:linear-gradient(135deg,#555,#222);font-size:14px;box-shadow:0 5px 20px #ffffff18}button:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #333;background:#080808}.tab{flex:1;padding:10px;background:#171717;color:#ddd;border:1px solid #444;box-shadow:none;border-radius:12px}.tab.active{background:#f2f2f2;color:#050505;border-color:#fff}.tab:not(.active){box-shadow:none}
+#usage{flex:1;overflow:auto;padding:22px;color:#f5f5f5;background:#080808}#usage[hidden]{display:none}#usage h2{margin:2px 0 8px;font-size:20px}.usage-note{color:#aaa;font-size:12px;line-height:1.5}.usage-row{margin:22px 0}.usage-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:8px}.track{height:12px;background:#222;border:1px solid #444;border-radius:20px;overflow:hidden}.fill{height:100%;background:#eee;border-radius:20px;width:0}.usage-total{border-top:1px solid #333;padding-top:14px;font-weight:700}.reset{padding:10px 14px;background:#222;border:1px solid #666;box-shadow:none}
+footer{text-align:center;padding:0 12px 11px;color:#999;font-size:10px;background:#080808}
 @media(max-width:520px){body{padding:0}.app{height:100svh;min-height:0;border-radius:0;border:0}.msg{max-width:91%}header{padding-top:calc(15px + env(safe-area-inset-top))}form{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 </style></head><body><main class="app"><header><img class="logo" src="assets/kanjavu-logo.svg" alt="Kanjavu Sugunan logo"><div><h1>Kanjavu Sugunan</h1><div class="sub">Your little corner of the internet · AI chatbot</div></div></header>
-<section id="chat" aria-live="polite"></section><div id="status">Ready when you are.</div>
+<nav class="tabs"><button type="button" id="chatTab" class="tab active">Chat</button><button type="button" id="usageTab" class="tab">AI Usage</button></nav>
+<section id="chat" aria-live="polite"></section>
+<section id="usage" hidden><h2>AI usage</h2><p class="usage-note">Successful replies handled by each AI on this device.</p><div id="usageRows"></div><p id="usageTotal" class="usage-total"></p><button type="button" id="resetUsage" class="reset">Reset usage counts</button><p class="usage-note">These are local counts from this browser only, not provider billing or account-wide usage. Tracking starts after this update.</p></section>
+<div id="status">Ready when you are.</div>
 <form id="form"><input id="message" maxlength="2000" autocomplete="off" placeholder="Message Kanjavu Sugunan…" aria-label="Your message"><button id="send" type="submit">Send</button></form>
 <footer>Chat history is saved only in this browser on this device.</footer></main>
 <script>
 const WORKER_URL = "https://kanjavu-sugunan-api.prethyushmsanthosh.workers.dev";
-const chat=document.getElementById("chat"),form=document.getElementById("form"),input=document.getElementById("message"),send=document.getElementById("send"),statusEl=document.getElementById("status");
+const chat=document.getElementById("chat"),usagePage=document.getElementById("usage"),chatTab=document.getElementById("chatTab"),usageTab=document.getElementById("usageTab"),usageRows=document.getElementById("usageRows"),usageTotal=document.getElementById("usageTotal"),form=document.getElementById("form"),input=document.getElementById("message"),send=document.getElementById("send"),statusEl=document.getElementById("status");
 let history=[];try{history=JSON.parse(localStorage.getItem("ks_history")||"[]")}catch{}
+const usageKey="ks_ai_usage_v1";let usage={Gemini:0,"Cloudflare AI":0,Groq:0};try{usage={...usage,...JSON.parse(localStorage.getItem(usageKey)||"{}")}}catch{}
+function renderUsage(){const names=["Gemini","Cloudflare AI","Groq"],total=names.reduce((n,k)=>n+(usage[k]||0),0);usageRows.innerHTML="";names.forEach(name=>{const count=usage[name]||0,row=document.createElement("div");row.className="usage-row";const label=document.createElement("div");label.className="usage-label";const left=document.createElement("span");left.textContent=name;const right=document.createElement("strong");right.textContent=count+" replies";label.append(left,right);const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill";fill.style.width=(total?count/total*100:0)+"%";track.appendChild(fill);row.append(label,track);usageRows.appendChild(row)});usageTotal.textContent="Total successful AI replies: "+total}
+function showPage(page){const isUsage=page==="usage";chat.hidden=isUsage;usagePage.hidden=!isUsage;form.hidden=isUsage;statusEl.hidden=isUsage;chatTab.classList.toggle("active",!isUsage);usageTab.classList.toggle("active",isUsage);if(isUsage)renderUsage()}
+chatTab.addEventListener("click",()=>showPage("chat"));usageTab.addEventListener("click",()=>showPage("usage"));
+document.getElementById("resetUsage").addEventListener("click",()=>{usage={Gemini:0,"Cloudflare AI":0,Groq:0};localStorage.setItem(usageKey,JSON.stringify(usage));renderUsage()});
 function bubble(role,text){const el=document.createElement("div");el.className="msg "+(role==="user"?"user":"bot");el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
 if(history.length){history.forEach(m=>bubble(m.role==="user"?"user":"model",m.text))}else{const welcome="Hey! I'm Kanjavu Sugunan. What's on your mind?";bubble("model",welcome);history.push({role:"model",text:welcome})}
 function save(){localStorage.setItem("ks_history",JSON.stringify(history.slice(-40)))}
 form.addEventListener("submit",async e=>{e.preventDefault();const text=input.value.trim();if(!text||send.disabled)return;if(WORKER_URL.includes("PASTE_YOUR")){statusEl.textContent="Setup needed: add your Cloudflare Worker URL in index.html.";return}
 bubble("user",text);history.push({role:"user",text});input.value="";send.disabled=true;statusEl.textContent="Sugunan is thinking…";
-try{const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({history:history.slice(-20)})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");const answer=data.reply||"I couldn't think of a reply just now.";bubble("model",answer);history.push({role:"model",text:answer});save();statusEl.textContent="Online · "+(data.provider||"AI")}catch(err){statusEl.textContent="Couldn't connect: "+err.message}finally{send.disabled=false;input.focus()}});
+try{const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({history:history.slice(-20)})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");const answer=data.reply||"I couldn't think of a reply just now.";bubble("model",answer);history.push({role:"model",text:answer});save();const provider=data.provider||"AI";if(Object.prototype.hasOwnProperty.call(usage,provider)){usage[provider]++;localStorage.setItem(usageKey,JSON.stringify(usage))}statusEl.textContent="Online · "+provider}catch(err){statusEl.textContent="Couldn't connect: "+err.message}finally{send.disabled=false;input.focus()}});
 </script></body></html>
