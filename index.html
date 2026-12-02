@@ -1,17 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b18"><title>Kanjavu Sugunan</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05040b"><link rel="icon" type="image/svg+xml" href="assets/kanjavu-logo.svg"><title>Kanjavu Sugunan</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}
-body{margin:0;min-height:100svh;color:#f7f7ff;background:radial-gradient(ellipse at 15% 5%,#343b77 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#542b70 0,transparent 38%),#090b18;display:flex;justify-content:center;padding:18px}
-.app{width:min(100%,760px);height:min(94svh,900px);min-height:520px;display:flex;flex-direction:column;border:1px solid #ffffff25;border-radius:28px;background:#ffffff0c;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 80px #0008;overflow:hidden}
-header{padding:19px 20px;border-bottom:1px solid #ffffff1b;display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#8d83ff,#dc8cff);font-size:23px;box-shadow:0 6px 24px #9a83ff55}
-h1{font-size:17px;margin:0 0 3px}.sub{font-size:12px;color:#b9b9d2}#chat{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
-.msg{max-width:86%;padding:12px 15px;border:1px solid #ffffff20;border-radius:18px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.bot{align-self:flex-start;background:#ffffff12;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#665be8,#9a65d8);border-bottom-right-radius:5px}
-#status{padding:0 20px 8px;color:#aaaac5;font-size:11px;min-height:20px}form{display:flex;gap:9px;padding:13px;border-top:1px solid #ffffff1b;background:#080a16aa}
-input{flex:1;min-width:0;border:1px solid #ffffff28;background:#ffffff10;color:white;border-radius:17px;padding:14px;font-size:15px;outline:none}input:focus{border-color:#a69aff}
-button{border:0;border-radius:16px;padding:0 19px;color:white;font-weight:700;background:linear-gradient(135deg,#7468f2,#b56ce2);font-size:14px}button:disabled{opacity:.5}footer{text-align:center;padding:0 12px 11px;color:#8585a3;font-size:10px}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#05040b;color:#f8f5ff}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:#f8f5ff;background:radial-gradient(ellipse at 50% -18%,#261044 0,transparent 48%),radial-gradient(ellipse at 100% 100%,#100d28 0,transparent 42%),#05040b;display:flex;justify-content:center;padding:18px}
+.app{width:min(100%,760px);height:min(94svh,900px);min-height:520px;display:flex;flex-direction:column;border:1px solid #49306b;border-radius:28px;background:rgba(10,8,19,.96);box-shadow:0 24px 90px #000c,0 0 35px #6d28d922;overflow:hidden}
+header{padding:19px 20px;border-bottom:1px solid #38234f;display:flex;align-items:center;gap:13px;background:#090711}
+.logo{width:48px;height:48px;flex:0 0 48px;border-radius:15px;object-fit:cover;box-shadow:0 0 22px #8b5cf666}
+h1{font-size:17px;margin:0 0 3px;letter-spacing:.2px}.sub{font-size:12px;color:#b9a8d8}
+#chat{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:12px 15px;border:1px solid #39284f;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#f6f0ff}
+.bot{align-self:flex-start;background:#151020;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#51218b,#34206f);border-color:#8b5cf6;border-bottom-right-radius:5px}
+#status{padding:0 20px 8px;color:#b09acb;font-size:11px;min-height:20px}
+form{display:flex;gap:9px;padding:13px;border-top:1px solid #38234f;background:#080610}
+input{flex:1;min-width:0;border:1px solid #49345f;background:#100c1b;color:#fff;border-radius:17px;padding:14px;font-size:15px;outline:none}input::placeholder{color:#9b8aaf}input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf622}
+button{border:0;border-radius:16px;padding:0 19px;color:white;font-weight:700;background:linear-gradient(135deg,#7c3aed,#5b21b6);font-size:14px;box-shadow:0 5px 20px #6d28d944}button:disabled{opacity:.5}
+footer{text-align:center;padding:0 12px 11px;color:#87799a;font-size:10px;background:#080610}
 @media(max-width:520px){body{padding:0}.app{height:100svh;min-height:0;border-radius:0;border:0}.msg{max-width:91%}header{padding-top:calc(15px + env(safe-area-inset-top))}form{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
-</style></head><body><main class="app"><header><div class="logo">✦</div><div><h1>Kanjavu Sugunan</h1><div class="sub">Your little corner of the internet · AI chatbot</div></div></header>
+</style></head><body><main class="app"><header><img class="logo" src="assets/kanjavu-logo.svg" alt="Kanjavu Sugunan logo"><div><h1>Kanjavu Sugunan</h1><div class="sub">Your little corner of the internet · AI chatbot</div></div></header>
 <section id="chat" aria-live="polite"></section><div id="status">Ready when you are.</div>
 <form id="form"><input id="message" maxlength="2000" autocomplete="off" placeholder="Message Kanjavu Sugunan…" aria-label="Your message"><button id="send" type="submit">Send</button></form>
 <footer>Chat history is saved only in this browser on this device.</footer></main>
